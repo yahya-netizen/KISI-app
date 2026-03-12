@@ -1,5 +1,11 @@
 node_modules/
 .next/
+.*env
 .env.local
 .env*.local
 *.json
+process.env
+
+.env
+
+.env.local

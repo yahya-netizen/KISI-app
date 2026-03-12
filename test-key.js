@@ -1,0 +1,12 @@
+const fs = require('fs');
+const content = fs.readFileSync('.env.local', 'utf8');
+const lines = content.split('\n');
+const keyLine = lines.find(l => l.startsWith('GOOGLE_PRIVATE_KEY'));
+const value = keyLine.substring(keyLine.indexOf('=') + 1);
+console.log('Value length:', value.length);
+console.log('Starts with quote:', value.startsWith('"'));
+console.log('Ends with quote:', value.endsWith('"') || value.endsWith('"\r'));
+console.log('First 80:', value.substring(0, 80));
+console.log('Last 40:', value.substring(value.length - 40));
+console.log('Has real newline:', value.includes('\n'));
+console.log('Has literal backslash-n:', value.includes('\\n'));
